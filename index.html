@@ -1,0 +1,175 @@
+// ...existing code...
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata — Dela Ernika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent1:#6c63ff;
+      --accent2:#ff7ab6;
+      --shadow: 0 8px 30px rgba(18, 32, 86, 0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#ffffff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#0f172a;
+    }
+    .wrapper{
+      width:100%;
+      max-width:940px;
+    }
+    .card{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:28px;
+      background:linear-gradient(135deg,var(--card) 0%, #fbfbff 100%);
+      padding:28px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      align-items:center;
+    }
+    .avatar{
+      width:200px;
+      height:200px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:42px;
+      box-shadow:0 6px 20px rgba(108,99,255,0.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(45deg,rgba(255,255,255,0.06),transparent);
+    }
+    .info h1{margin:0;font-size:22px}
+    .muted{color:var(--muted);font-size:14px;margin-top:6px}
+    .tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{
+      background:#f1f5ff;
+      color:var(--accent1);
+      padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px;
+    }
+    .details{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .row{background:#fafbff;padding:10px;border-radius:10px;font-size:14px;color:#101827}
+    .label{font-size:12px;color:var(--muted);margin-bottom:6px;display:block}
+    .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 8px 20px rgba(108,99,255,0.12)}
+    .btn-outline{background:transparent;border:1px solid #e6e9f3;color:#0f172a}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:720px){
+      .card{grid-template-columns:1fr; text-align:center}
+      .avatar{margin:0 auto}
+      .details{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper" role="main">
+    <div class="card" aria-labelledby="title">
+      <div>
+        <div class="avatar" aria-hidden="true">
+          DE
+        </div>
+      </div>
+
+      <div class="info">
+        <h1 id="title">Dela Ernika</h1>
+        <div class="muted">Perempuan • 17 tahun • Siswa Kelas 12</div>
+
+        <div class="tags" aria-hidden="true">
+          <span class="tag">SMA N 2 MENGWI</span>
+          <span class="tag">Kelas 12</span>
+          <span class="tag">Pelajar</span>
+        </div>
+
+        <div class="details" aria-label="Detail biodata">
+          <div class="row">
+            <span class="label">Nama</span>
+            <div>Dela Ernika</div>
+          </div>
+          <div class="row">
+            <span class="label">Usia</span>
+            <div>17 tahun</div>
+          </div>
+          <div class="row">
+            <span class="label">Jenis Kelamin</span>
+            <div>Perempuan</div>
+          </div>
+          <div class="row">
+            <span class="label">Sekolah</span>
+            <div>SMA N 2 MENGWI</div>
+          </div>
+          <div class="row">
+            <span class="label">Kelas</span>
+            <div>Kelas 12</div>
+          </div>
+          <div class="row">
+            <span class="label">Hobi</span>
+            <div>Membaca, menggambar, belajar</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="downloadBtn">Unduh Biodata</button>
+          <button class="btn btn-outline" id="printBtn">Cetak / Print</button>
+        </div>
+
+        <footer>Halaman biodata sederhana dan responsif — dibuat untuk Dela Ernika</footer>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Data biodata (edit bila perlu)
+    const biodata = {
+      nama: "Dela Ernika",
+      usia: "17 tahun",
+      jenis_kelamin: "Perempuan",
+      sekolah: "SMA N 2 MENGWI",
+      kelas: "Kelas 12",
+      hobi: ["Membaca","Menggambar","Belajar"]
+    };
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(biodata, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'biodata-dela-ernika.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
